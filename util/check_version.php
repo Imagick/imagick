@@ -50,6 +50,18 @@ list($major, $minor, $bug) = $parts;
 
 $extNum = sprintf("%d%02d%02d", $major, $minor, $bug);
 
+if ($versionPackage === false) {
+    echo "Error: PHP_IMAGICK_VERSION not found in php_imagick.h\n";
+    exit(-1);
+}
+
+$versionHeader = trim($versionPackage, '"');
+
+if (strcmp($versionHeader, $versionRelease) !== 0) {
+    echo "Error: package.xml and php_imagick.h version mismatch: $versionHeader, $versionRelease\n";
+    exit(-1);
+}
+
 if (strcasecmp($extNumPackage, $extNum) !== 0) {
     echo "Error: package.xml and php_imagick.h EXTNUM mismatch: $extNumPackage, $extNum\n";
 	exit (-1);
