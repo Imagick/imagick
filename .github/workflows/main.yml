@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest ]
+        os: [ ubuntu-24.04 ]
         php: [ 8.5 ]
         imagemagick: [
             7.1.0-13,
@@ -35,6 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-urw-base35 || true
           sudo apt-get install -y libfreetype6-dev || true
+          sudo apt-get install -y libfontconfig-dev || true
           sudo apt-get install -y texlive-fonts-recommended || true
 
       - name: Cache ImageMagick
@@ -43,7 +44,7 @@ jobs:
           cache-name: cache-ImageMagick
         with:
           path: ~/im/imagemagick-${{ matrix.imagemagick }}
-          key: ${{ runner.os }}-ImageMagick-${{ matrix.imagemagick }}
+          key: ${{ matrix.os }}-ImageMagick-${{ matrix.imagemagick }}
 
       - name: Sanity check package.xml and install ImageMagick
         run: |
@@ -78,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest ]
+        os: [ ubuntu-24.04 ]
         php: [8.4, 8.3, 8.2, 8.1, 8.0, 7.4, 7.3, 7.2, 7.1, 7.0, 5.6]
         imagemagick: [
           7.1.0-13,
@@ -148,6 +149,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-urw-base35 || true
           sudo apt-get install -y libfreetype6-dev || true
+          sudo apt-get install -y libfontconfig-dev || true
           sudo apt-get install -y texlive-fonts-recommended || true
           sudo apt-get install -y libdjvulibre21 || true
           sudo apt-get install -y libpcre3-dev || true
@@ -161,7 +163,7 @@ jobs:
           cache-name: cache-ImageMagick
         with:
           path: ~/im/imagemagick-${{ matrix.imagemagick }}
-          key: ${{ runner.os }}-ImageMagick-${{ matrix.imagemagick }}
+          key: ${{ matrix.os }}-ImageMagick-${{ matrix.imagemagick }}
 
       - name: Sanity check package.xml and install ImageMagick
         run: |
