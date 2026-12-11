@@ -1,20 +1,48 @@
 ARG_WITH("imagick", "ImageMagick support", "no");
 
+// The build number (e.g. 45 for 7.1.1-45) is available only as a string in
+// MagickLibAddendum so it cannot be used in preprocessor conditions.
+function imagick_get_build_number(version_header, paths)
+{
+	// The same locations that CHECK_HEADER_ADD_INCLUDE() looks in.
+	var dirs = (paths + ";" + php_usual_include_suspects + ";" + WshShell.Environment("Process").Item("INCLUDE") + ";" + PHP_EXTRA_INCLUDES).split(";");
+
+	for (var i = 0; i < dirs.length; i++) {
+		if (dirs[i] == "" || !FSO.FileExists(dirs[i] + "\\" + version_header)) {
+			continue;
+		}
+
+		var matches = file_get_contents(dirs[i] + "\\" + version_header).match(/#define\s+MagickLibAddendum\s+"\D*(\d+)/);
+		if (matches) {
+			return parseInt(matches[1], 10);
+		}
+	}
+
+	return 0;
+}
+
 if (PHP_IMAGICK != "no") {
 	var conf_ok = false;
+	var imagick_include_paths = PHP_PHP_BUILD + "\\include\\imagemagick;" + PHP_IMAGICK;
+	var imagick_version_header;
 	if (CHECK_HEADER_ADD_INCLUDE("MagickWand/MagickWand.h", "CFLAGS_IMAGICK", PHP_PHP_BUILD + "\\include\\imagemagick;" + PHP_IMAGICK)
 			&& CHECK_LIB("CORE_RL_MagickWand_.lib", "imagick", PHP_PHP_BUILD + "\\lib\\imagemagick;" + PHP_IMAGICK)
 			&& CHECK_LIB("CORE_RL_MagickCore_.lib", "imagick", PHP_PHP_BUILD + "\\lib\\imagemagick;" + PHP_IMAGICK)) {
 		ADD_FLAG("CFLAGS_IMAGICK", "/D IM_MAGICKWAND_HEADER_STYLE_SEVEN /D IMAGICK_USE_NEW_HEADER /D _MAGICKMOD_ /D _VISUALC_ /D NeedFunctionPrototypes /D _LIB");
+		imagick_version_header = "MagickCore\\version.h";
 		conf_ok = true;
 	} else if (CHECK_HEADER_ADD_INCLUDE("wand/MagickWand.h", "CFLAGS_IMAGICK", PHP_PHP_BUILD + "\\include\\imagemagick;" + PHP_IMAGICK)
 			&& CHECK_LIB("CORE_RL_wand_.lib", "imagick", PHP_PHP_BUILD + "\\lib\\imagemagick;" + PHP_IMAGICK)
 			&& CHECK_LIB("CORE_RL_magick_.lib", "imagick", PHP_PHP_BUILD + "\\lib\\imagemagick;" + PHP_IMAGICK)) {
 		ADD_FLAG("CFLAGS_IMAGICK", "/D IMAGICK_USE_NEW_HEADER /D _MAGICKMOD_ /D _VISUALC_ /D NeedFunctionPrototypes /D _LIB");
+		imagick_version_header = "magick\\version.h";
 		conf_ok = true;
 	}
 
 	if (conf_ok) {
+		var imagick_build_number = imagick_get_build_number(imagick_version_header, imagick_include_paths);
+		MESSAGE("ImageMagick build number: " + imagick_build_number);
+		ADD_FLAG("CFLAGS_IMAGICK", "/D IM_MAGICK_LIB_BUILD_NUMBER=" + imagick_build_number);
 		EXTENSION('imagick', 'imagick_class.c imagickdraw_class.c imagickpixel_class.c imagickpixeliterator_class.c imagick_helpers.c imagick_file.c imagick.c imagickkernel_class.c shim_im6_to_im7.c');
 		AC_DEFINE('HAVE_IMAGICK', 1);
 		AC_DEFINE('IMAGICK_EXPORTS', 1);
