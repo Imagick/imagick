@@ -39,7 +39,7 @@ jobs:
           sudo apt-get install -y texlive-fonts-recommended || true
 
       - name: Cache ImageMagick
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         env:
           cache-name: cache-ImageMagick
         with:
@@ -158,7 +158,7 @@ jobs:
           sudo apt-get install -y libopenexr-3-1-30 || true
 
       - name: Cache ImageMagick
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         env:
           cache-name: cache-ImageMagick
         with:
