@@ -99,14 +99,10 @@ if (file_exists($directory . '/'.'magick') == true) {
 		'magick/fourier.h' => [
 			// 'ComplexOperator', // used by ComplexImages - not exposed in wand api
 		],
-		'magick/fx.h' => [
-			'NoiseType',
-		],
 		'magick/geometry.h' => [
 			'GravityType',
 		],
 		'magick/image.h' => [
-			'AlphaChannelType',
 			'ImageType',
 			'InterlaceType',
 			'OrientationType',
@@ -151,15 +147,17 @@ if (file_exists($directory . '/'.'magick') == true) {
 			'StyleType',
 		],
 	];
+
+	$movedEnums = [
+		'AlphaChannelType' => ['magick/channel.h', 'magick/image.h'],
+		'NoiseType' => ['magick/visual-effects.h', 'magick/fx.h'],
+	];
 }
 // IM7 checks
 else if (file_exists($directory.'/'.'MagickCore') == true) {
 	$enumToCheck = [
 		'MagickCore/cache-view.h' => [
 			'VirtualPixelMethod',
-		],
-		'MagickCore/channel.h' => [
-			'AlphaChannelOption',
 		],
 		'MagickCore/compare.h' => [
 			'MetricType',
@@ -250,6 +248,10 @@ else if (file_exists($directory.'/'.'MagickCore') == true) {
 			'NoiseType',
 		],
 	];
+
+	$movedEnums = [
+		'AlphaChannelOption' => ['MagickCore/channel.h', 'MagickCore/image.h'],
+	];
 }
 else {
     echo "oops - couldn't figure out enums to check.\n";
@@ -257,6 +259,12 @@ else {
     system("ls -l $directory");
 
     exit(-1);
+}
+
+// Some enums have been moved to a different header file between ImageMagick
+// versions, so they are checked in the first listed header that defines them.
+foreach ($movedEnums as $enum => $filenames) {
+	$enumToCheck[findHeaderForEnum($enum, $pathToImageMagick, $filenames)][] = $enum;
 }
 
 
@@ -284,6 +292,12 @@ foreach ($enumToCheck as $filename => $enums) {
 		}
 
 		$enumNameList = getEnumList($enum, $pathToImageMagick.$filename);
+		if ($enumNameList === null) {
+			echo "Couldn't find enum $enum in $pathToImageMagick$filename.\n";
+			$any_missing = true;
+			continue;
+		}
+
 		foreach ($enumNameList as $enumName) {
 			//echo "checking for $enumName\n";
 			if (stripos($imagickHelperContents, $enumName) === false) {
@@ -301,7 +315,20 @@ if ($any_missing === true) {
 echo "No missing enums found.\n";
 exit(0);
 
-function getEnumList($enum, $filename)
+function findHeaderForEnum($enum, $pathToImageMagick, array $filenames)
+{
+	foreach ($filenames as $filename) {
+		if (file_exists($pathToImageMagick.$filename) &&
+			getEnumBody($enum, $pathToImageMagick.$filename) !== null) {
+			return $filename;
+		}
+	}
+
+	// Not found anywhere, so let the check report it for the first header.
+	return $filenames[0];
+}
+
+function getEnumBody($enum, $filename)
 {
 	$fileContents = file_get_contents($filename);
 
@@ -310,21 +337,29 @@ function getEnumList($enum, $filename)
 		exit(-1);
 	}
 
-	// These characters mess with the matching.
-	$searchReplace = [
-		','
-	];
-
 	$pregString = '#\{([^\{\}]*)\}\s*'.$enum.'#sU';
 
 	preg_match($pregString, $fileContents, $matches);
 
 	if (count($matches) == 0) {
-		echo "Couldn't find enum $enum in $filename.\n";
-		return [];
+		return null;
 	}
 
-	$match = $matches[1];
+	return $matches[1];
+}
+
+function getEnumList($enum, $filename)
+{
+	// These characters mess with the matching.
+	$searchReplace = [
+		','
+	];
+
+	$match = getEnumBody($enum, $filename);
+
+	if ($match === null) {
+		return null;
+	}
 
 	foreach ($searchReplace as $search) {
 		$match = str_replace($search, '', $match);
