@@ -1275,8 +1275,11 @@ void php_imagick_initialize_constants(TSRMLS_D)
 #endif
 
 #if MAGICK_LIB_VERSION_GTE(7, 1, 0, 13)
-    IMAGICK_REGISTER_CONST_LONG("COMPRESSION_BC5", BC5Compression);
     IMAGICK_REGISTER_CONST_LONG("COMPRESSION_BC7", BC7Compression);
+#endif
+
+#if MAGICK_LIB_VERSION_GTE(7, 1, 0, 62)
+    IMAGICK_REGISTER_CONST_LONG("COMPRESSION_BC5", BC5Compression);
 #endif
 
 #if MagickLibVersion >= 0x70C

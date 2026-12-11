@@ -21,24 +21,23 @@
 #ifndef PHP_IMAGICK_MACROS_H
 # define PHP_IMAGICK_MACROS_H
 
-#define EXTRACT_BUILD_NUMBER(str) ({ \
-    int build = 0; \
-    const char *s = str; \
-    while (*s && !isdigit(*s)) s++; \
-    if (*s) build = atoi(s); \
-    build; \
-})
+/* The build number (e.g. 45 for 7.1.1-45) is provided by ImageMagick only as
+ * a string in MagickLibAddendum, which cannot be used in preprocessor
+ * conditions, so it is set when the extension is configured. */
+#ifndef IM_MAGICK_LIB_BUILD_NUMBER
+# define IM_MAGICK_LIB_BUILD_NUMBER 0
+#endif
 
 #define MAGICK_LIB_VERSION_MAJOR ((MagickLibVersion >> 8) & 0xFF)
 #define MAGICK_LIB_VERSION_MINOR ((MagickLibVersion >> 4) & 0xF)
 #define MAGICK_LIB_VERSION_PATCH (MagickLibVersion & 0xF)
-#define MAGICK_LIB_VERSION_BUILD EXTRACT_BUILD_NUMBER(MagickLibAddendum)
+#define MAGICK_LIB_VERSION_BUILD IM_MAGICK_LIB_BUILD_NUMBER
 
 #define MAGICK_LIB_VERSION_GTE(major, minor, patch, build) \
-    ((VERSION_MAJOR > (major)) || \
-    (VERSION_MAJOR == (major) && VERSION_MINOR > (minor)) || \
-    (VERSION_MAJOR == (major) && VERSION_MINOR == (minor) && VERSION_PATCH > (patch)) || \
-    (VERSION_MAJOR == (major) && VERSION_MINOR == (minor) && VERSION_PATCH == (patch) && VERSION_BUILD >= (build)))
+    ((MAGICK_LIB_VERSION_MAJOR > (major)) || \
+    (MAGICK_LIB_VERSION_MAJOR == (major) && MAGICK_LIB_VERSION_MINOR > (minor)) || \
+    (MAGICK_LIB_VERSION_MAJOR == (major) && MAGICK_LIB_VERSION_MINOR == (minor) && MAGICK_LIB_VERSION_PATCH > (patch)) || \
+    (MAGICK_LIB_VERSION_MAJOR == (major) && MAGICK_LIB_VERSION_MINOR == (minor) && MAGICK_LIB_VERSION_PATCH == (patch) && MAGICK_LIB_VERSION_BUILD >= (build)))
 
 #define IMAGICK_FREE_MAGICK_MEMORY(value) \
 	do { \

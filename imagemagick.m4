@@ -161,6 +161,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
   # Try the header formats from newest to oldest
   if test -r "${IM_IMAGEMAGICK_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}/MagickWand/MagickWand.h"; then
 
+    IM_INCLUDE_DIR="${IM_IMAGEMAGICK_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}"
     IM_INCLUDE_FORMAT="MagickWand/MagickWand.h"
     IM_HEADER_STYLE="SEVEN"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_SEVEN], [1], [ImageMagick 7.x style header])
@@ -169,6 +170,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
 
   elif test -r "${IM_IMAGEMAGICK_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}/wand/MagickWand.h"; then
 
+    IM_INCLUDE_DIR="${IM_IMAGEMAGICK_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}"
     IM_INCLUDE_FORMAT="wand/MagickWand.h"
     IM_HEADER_STYLE="SIX"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_SIX], [1], [ImageMagick 6.x style header])
@@ -177,6 +179,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
 
   elif test -r "${IM_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}/MagickWand/MagickWand.h"; then
 
+    IM_INCLUDE_DIR="${IM_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}"
     IM_INCLUDE_FORMAT="MagickWand/MagickWand.h"
     IM_HEADER_STYLE="SEVEN"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_SEVEN], [1], [ImageMagick 7.x style header])
@@ -185,6 +188,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
 
   elif test -r "${IM_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}/wand/MagickWand.h"; then
 
+    IM_INCLUDE_DIR="${IM_PREFIX}/include/ImageMagick-${IM_MAJOR_VERSION}"
     IM_INCLUDE_FORMAT="wand/MagickWand.h"
     IM_HEADER_STYLE="SIX"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_SIX], [1], [ImageMagick 6.x style header])
@@ -193,6 +197,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
 
   elif test -r "${IM_PREFIX}/include/ImageMagick/wand/MagickWand.h"; then
 
+    IM_INCLUDE_DIR="${IM_PREFIX}/include/ImageMagick"
     IM_INCLUDE_FORMAT="wand/MagickWand.h"
     IM_HEADER_STYLE="SIX"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_SIX], [1], [ImageMagick 6.x style header])
@@ -201,6 +206,7 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
 
   elif test -r "${IM_PREFIX}/include/ImageMagick/wand/magick-wand.h"; then
 
+    IM_INCLUDE_DIR="${IM_PREFIX}/include/ImageMagick"
     IM_INCLUDE_FORMAT="wand/magick-wand.h"
     IM_HEADER_STYLE="OLD"
     AC_DEFINE([IM_MAGICKWAND_HEADER_STYLE_OLD], [1], [ImageMagick old style header])
@@ -210,6 +216,31 @@ AC_DEFUN([IM_FIND_IMAGEMAGICK],[
   else
     AC_MSG_ERROR([Unable to find MagickWand.h or magick-wand.h header])
   fi
+
+# The build number (e.g. 45 for 7.1.1-45) is available only as a string in
+# MagickLibAddendum so it cannot be used in preprocessor conditions.
+#
+  AC_MSG_CHECKING(for ImageMagick build number)
+
+  if test "$IM_HEADER_STYLE" = "SEVEN"; then
+    IM_VERSION_HEADER="${IM_INCLUDE_DIR}/MagickCore/version.h"
+  else
+    IM_VERSION_HEADER="${IM_INCLUDE_DIR}/magick/version.h"
+  fi
+
+  IM_BUILD_NUMBER=
+  if test -r "$IM_VERSION_HEADER"; then
+    IM_BUILD_NUMBER=`$AWK '$[2] == "MagickLibAddendum" { v = $[3]; gsub(/[[^0-9]]/, "", v); print v + 0; exit }' "$IM_VERSION_HEADER"`
+  fi
+
+  if test -z "$IM_BUILD_NUMBER"; then
+    IM_BUILD_NUMBER=0
+    AC_MSG_RESULT([not found, using 0])
+  else
+    AC_MSG_RESULT([$IM_BUILD_NUMBER])
+  fi
+
+  AC_DEFINE_UNQUOTED([IM_MAGICK_LIB_BUILD_NUMBER], [$IM_BUILD_NUMBER], [ImageMagick build number])
   
 #
 # The cflags and libs
