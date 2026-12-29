@@ -2790,10 +2790,20 @@ PHP_METHOD(Imagick, exportImagePixels)
 			status = MagickExportImagePixels(intern->magick_wand, x, y, width, height, map, CharPixel, (void *)char_array);
 
 			if (status != MagickFalse) {
-				array_init(return_value);
+				array_init_size(return_value, map_size);
+#if PHP_VERSION_ID >= 80200
+				zend_hash_real_init_packed(Z_ARRVAL_P(return_value));
+				ZEND_HASH_FILL_PACKED(Z_ARRVAL_P(return_value)) {
+					for (i = 0; i < map_size; i++) {
+						ZEND_HASH_FILL_SET_LONG(char_array[i]);
+						ZEND_HASH_FILL_NEXT();
+					}
+				} ZEND_HASH_FILL_END();
+#else
 				for (i = 0; i < map_size; i++) {
 					add_next_index_long(return_value, (int)char_array[i]);
 				}
+#endif
 				efree(char_array);
 				return;
 			}
