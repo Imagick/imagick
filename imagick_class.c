@@ -4520,7 +4520,7 @@ PHP_METHOD(Imagick, setImage)
 PHP_METHOD(Imagick, getImage)
 {
 	MagickWand *tmp_wand;
-	php_imagick_object *intern, *intern_return;
+	php_imagick_object *intern;
 
 	if (zend_parse_parameters_none() == FAILURE) {
 		RETURN_THROWS();
@@ -4536,9 +4536,7 @@ PHP_METHOD(Imagick, getImage)
 		RETURN_THROWS();
 	}
 
-	object_init_ex(return_value, php_imagick_sc_entry);
-	intern_return = Z_IMAGICK_P(return_value);
-	php_imagick_replace_magickwand(intern_return, tmp_wand);
+	php_imagick_object_from_wand(tmp_wand, return_value TSRMLS_CC);
 }
 /* }}} */
 

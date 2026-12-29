@@ -309,6 +309,19 @@ static zend_object_value php_imagick_object_new(zend_class_entry *class_type TSR
 	return php_imagick_object_new_ex(class_type, NULL, 1 TSRMLS_CC);
 }
 
+void php_imagick_object_from_wand(MagickWand *wand, zval *result TSRMLS_DC)
+{
+	php_imagick_object *intern;
+
+#if PHP_VERSION_ID >= 70000
+	ZVAL_OBJ(result, php_imagick_object_new_ex(php_imagick_sc_entry, &intern, 0 TSRMLS_CC));
+#else
+	Z_TYPE_P(result) = IS_OBJECT;
+	Z_OBJVAL_P(result) = php_imagick_object_new_ex(php_imagick_sc_entry, &intern, 0 TSRMLS_CC);
+#endif
+	intern->magick_wand = wand;
+}
+
 #if PHP_VERSION_ID >= 70000
 static zend_object * php_imagickdraw_object_new_ex(zend_class_entry *class_type, php_imagickdraw_object **ptr, zend_bool init_wand TSRMLS_DC)
 #else
