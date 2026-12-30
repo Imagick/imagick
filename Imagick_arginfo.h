@@ -571,9 +571,9 @@ ZEND_END_ARG_INFO()
 
 
 #if PHP_VERSION_ID >= 80000
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Imagick_getImageProperty, 0, 1, IS_STRING, 0)
+    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_Imagick_getImageProperty, 0, 1, MAY_BE_STRING|MAY_BE_FALSE)
 #else
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getImageProperty, 0, 0, 1)
+    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getImageProperty, 0, 0, 1)
 #endif
 
 	
@@ -622,9 +622,9 @@ ZEND_END_ARG_INFO()
 
 
 #if PHP_VERSION_ID >= 80000
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Imagick_identifyFormat, 0, 1, IS_STRING, 0)
+    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_Imagick_identifyFormat, 0, 1, MAY_BE_STRING|MAY_BE_FALSE)
 #else
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_identifyFormat, 0, 0, 1)
+    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_identifyFormat, 0, 0, 1)
 #endif
 
 	
@@ -959,9 +959,9 @@ ZEND_END_ARG_INFO()
 #if MagickLibVersion > 0x636
 
 #if PHP_VERSION_ID >= 80000
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Imagick_getFont, 0, 0, IS_STRING, 0)
+    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_Imagick_getFont, 0, 0, MAY_BE_STRING|MAY_BE_FALSE)
 #else
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getFont, 0, 0, 0)
+    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getFont, 0, 0, 0)
 #endif
 
 ZEND_END_ARG_INFO()
@@ -3663,9 +3663,9 @@ ZEND_END_ARG_INFO()
 #if MagickLibVersion < 0x700 && !defined(MAGICKCORE_EXCLUDE_DEPRECATED)
 
 #if PHP_VERSION_ID >= 80000
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Imagick_getImageAttribute, 0, 1, IS_STRING, 0)
+    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_Imagick_getImageAttribute, 0, 1, MAY_BE_STRING|MAY_BE_FALSE)
 #else
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getImageAttribute, 0, 0, 1)
+    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getImageAttribute, 0, 0, 1)
 #endif
 
 	
@@ -3890,7 +3890,20 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_setImagePixelColor, 0, 0, 3)
 ZEND_END_ARG_INFO()
 #endif
 
-#define arginfo_class_Imagick_getImageProfile arginfo_class_Imagick_getImageProperty
+
+#if PHP_VERSION_ID >= 80000
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Imagick_getImageProfile, 0, 1, IS_STRING, 0)
+#else
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_getImageProfile, 0, 0, 1)
+#endif
+
+	
+#if PHP_VERSION_ID >= 80000
+    ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+#else
+    ZEND_ARG_INFO(0, name)
+#endif
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_Imagick_getImageRedPrimary arginfo_class_Imagick_getImageGeometry
 
@@ -4249,7 +4262,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Imagick_reduceNoiseImage, 0, 0, 1)
 ZEND_END_ARG_INFO()
 #endif
 
-#define arginfo_class_Imagick_removeImageProfile arginfo_class_Imagick_getImageProperty
+#define arginfo_class_Imagick_removeImageProfile arginfo_class_Imagick_getImageProfile
 
 
 #if PHP_VERSION_ID >= 80000

@@ -150,7 +150,7 @@ class Imagick
 
     public function polaroidImage(ImagickDraw $settings, float $angle): bool  {}
 
-    public function getImageProperty(string $name): string  {}
+    public function getImageProperty(string $name): string|false  {}
 
     public function setImageProperty(string $name, string $value): bool  {}
 
@@ -160,7 +160,7 @@ class Imagick
     // image property and returns the interpreted text.
     // See http://www.imagemagick.org/script/escape.php for escape sequences.
     // -format "%m:%f %wx%h"
-    public function identifyFormat(string $format): string  {}
+    public function identifyFormat(string $format): string|false  {}
 
 
 #if IM_HAVE_IMAGICK_SETIMAGEINTERPOLATEMETHOD
@@ -247,7 +247,7 @@ class Imagick
 #if MagickLibVersion > 0x636
     public function setFont(string $font): bool  {}
 
-    public function getFont(): string  {}
+    public function getFont(): string|false  {}
 
     public function setPointSize(float $point_size): bool  {}
 
@@ -877,7 +877,7 @@ class Imagick
 #if MagickLibVersion < 0x700
 #if !defined(MAGICKCORE_EXCLUDE_DEPRECATED)
     /** @deprecated */
-    public function getImageAttribute(string $key): string  {}
+    public function getImageAttribute(string $key): string|false  {}
 #endif
 #endif
 
