@@ -1046,7 +1046,7 @@ class Imagick
 #endif
 
     // PREVIEW_*
-    public function previewImages(int $preview): bool  {}
+    public function previewImages(int $preview): Imagick  {}
 
     public function profileImage(string $name, ?string $profile): bool  {}
 
@@ -1145,7 +1145,7 @@ proto bool Imagick::setImageBluePrimary(float x, float y, float z) */
 
     // TODO - MagickStereoImage() composites two images and produces a single
     // image that is the composite of a left and right image of a stereo pair
-    public function stereoImage(Imagick $offset_image): bool  {}
+    public function stereoImage(Imagick $offset_image): Imagick  {}
 
     public function textureImage(Imagick $texture): Imagick  {}
 
