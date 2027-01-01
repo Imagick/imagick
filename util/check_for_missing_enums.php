@@ -282,6 +282,13 @@ $skipEnumList = [
 //	'PixelIntensityMethod', // Used by GrayscaleImage function that is not expose in wand api
 ];
 
+// Enum values that are not exposed yet. New constants are added only in
+// minor versions, so the values that ImageMagick adds in the meantime are
+// listed here until then.
+$skipEnumValueList = [
+	'PixelDifferenceCountErrorMetric', // ImageMagick 7.1.2-20 and 6.9.13-45
+];
+
 $any_missing = false;
 
 foreach ($enumToCheck as $filename => $enums) {
@@ -300,6 +307,9 @@ foreach ($enumToCheck as $filename => $enums) {
 
 		foreach ($enumNameList as $enumName) {
 			//echo "checking for $enumName\n";
+			if (in_array($enumName, $skipEnumValueList)) {
+				continue;
+			}
 			if (stripos($imagickHelperContents, $enumName) === false) {
 				echo "value '$enumName' is missing for enum $enum.\n";
 				$any_missing = true;
