@@ -39,12 +39,12 @@ try {
 
 		$isSimilar = $color1Pixel->isPixelSimilarQuantum($color2Pixel, $testDistance * \Imagick::getquantum());
 		if ($isSimilar !== $expectation) {
-			echo "isSimilar failed. Color [$color1] compared to color [$color2] distance $testDistance doesn't meet expected result [$expectation].". PHP_EOL;
+			echo "isSimilar failed. Color [$color1] compared to color [$color2] distance $testDistance doesn't meet expected result [" . var_export($expectation, true) . "].". PHP_EOL;
 		}
 
 		$isPixelSimilar = $color1Pixel->isPixelSimilar($color2Pixel, $testDistance);
 		if ($isPixelSimilar !== $expectation) {
-			echo "isPixelSimilar failed. Color [$color1] compared to color [$color2] distance $testDistance doesn't meet expected result [$expectation].". PHP_EOL;
+			echo "isPixelSimilar failed. Color [$color1] compared to color [$color2] distance $testDistance doesn't meet expected result [" . var_export($expectation, true) . "].". PHP_EOL;
 		}
 	}
 	echo "success";

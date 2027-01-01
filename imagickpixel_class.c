@@ -350,6 +350,35 @@ PHP_METHOD(ImagickPixel, clear)
 }
 /* }}} */
 
+/* Replacement for IsPixelWandSimilar(), which sets the fuzz on both wands.
+ * Since ImageMagick 7.1.2-0 and 6.9.13-26 the fuzz of the two compared pixels
+ * is combined as sqrt(fuzz1^2 + fuzz2^2), so the colors are then compared with
+ * fuzz * sqrt(2) instead of fuzz. Comparing copies where only one of them has
+ * the fuzz set gives the same result for all ImageMagick versions. */
+static
+MagickBooleanType s_pixelwands_similar(PixelWand *pixel_wand, PixelWand *color_wand, double fuzz)
+{
+#if MagickLibVersion >= 0x700
+	PixelInfo pixel, color;
+#else
+	MagickPixelPacket pixel, color;
+#endif
+
+	/* Keep the fuzz on the wands as IsPixelWandSimilar() does */
+	PixelSetFuzz(pixel_wand, fuzz);
+	PixelSetFuzz(color_wand, fuzz);
+
+	PixelGetMagickColor(pixel_wand, &pixel);
+	PixelGetMagickColor(color_wand, &color);
+	color.fuzz = 0.0;
+
+#if MagickLibVersion >= 0x700
+	return IsFuzzyEquivalencePixelInfo(&pixel, &color);
+#else
+	return IsMagickColorSimilar(&pixel, &color);
+#endif
+}
+
 /* {{{ proto bool ImagickPixel::isSimilar(float fuzz)
 	Returns true if the distance between two colors is less than the specified distance.
 */
@@ -375,7 +404,7 @@ void s_is_pixelwand_similar(INTERNAL_FUNCTION_PARAMETERS, zend_bool use_quantum)
 	if (!color_wand)
 		return;
 
-	status = IsPixelWandSimilar(internp->pixel_wand, color_wand, (use_quantum ? (QuantumRange * fuzz) : fuzz));
+	status = s_pixelwands_similar(internp->pixel_wand, color_wand, (use_quantum ? (QuantumRange * fuzz) : fuzz));
 	if (allocated)
 		color_wand = DestroyPixelWand (color_wand);
 
