@@ -600,6 +600,25 @@ PHP_METHOD(ImagickPixel, setColorValue)
 }
 /* }}} */
 
+#if PHP_VERSION_ID >= 80000
+static inline void add_channel_long(zval *result, const char *key, zend_long value)
+{
+	zval channel;
+	ZVAL_LONG(&channel, value);
+	zend_hash_add_new(Z_ARRVAL_P(result), ZSTR_CHAR(*key), &channel);
+}
+
+static inline void add_channel_double(zval *result, const char *key, double value)
+{
+	zval channel;
+	ZVAL_DOUBLE(&channel, value);
+	zend_hash_add_new(Z_ARRVAL_P(result), ZSTR_CHAR(*key), &channel);
+}
+#else
+#define add_channel_long add_assoc_long
+#define add_channel_double add_assoc_double
+#endif
+
 /* {{{ proto array ImagickPixel::getColor([int normalization])
 	Returns the color of the pixel in an array
 	normalization - 0 - values returned in the range 0,255 and will be ints, except 
@@ -638,19 +657,19 @@ PHP_METHOD(ImagickPixel, getColor)
 			blue  *= 255;
 
 			//values are always >=0, so the rounding below may not be necessary
-			add_assoc_long(return_value, "r", (long) (red   > 0.0 ? red   + 0.5 : red   - 0.5));
-			add_assoc_long(return_value, "g", (long) (green > 0.0 ? green + 0.5 : green - 0.5));
-			add_assoc_long(return_value, "b", (long) (blue  > 0.0 ? blue  + 0.5 : blue  - 0.5));
-			add_assoc_long(return_value, "a", alpha);
+			add_channel_long(return_value, "r", (long) (red   > 0.0 ? red   + 0.5 : red   - 0.5));
+			add_channel_long(return_value, "g", (long) (green > 0.0 ? green + 0.5 : green - 0.5));
+			add_channel_long(return_value, "b", (long) (blue  > 0.0 ? blue  + 0.5 : blue  - 0.5));
+			add_channel_long(return_value, "a", alpha);
 			break;
 		}
 
 		//values returned in the range 0,1 and will be floats
 		case(1): {
-			add_assoc_double(return_value, "r", red);
-			add_assoc_double(return_value, "g", green);
-			add_assoc_double(return_value, "b", blue);
-			add_assoc_double(return_value, "a", alpha);
+			add_channel_double(return_value, "r", red);
+			add_channel_double(return_value, "g", green);
+			add_channel_double(return_value, "b", blue);
+			add_channel_double(return_value, "a", alpha);
 			break;
 		}
 
@@ -661,10 +680,10 @@ PHP_METHOD(ImagickPixel, getColor)
 			alpha *= 255;
 
 			//values are always >=0, so the rounding below may not be necessary
-			add_assoc_long(return_value, "r", (long) (red   > 0.0 ? red   + 0.5 : red   - 0.5));
-			add_assoc_long(return_value, "g", (long) (green > 0.0 ? green + 0.5 : green - 0.5));
-			add_assoc_long(return_value, "b", (long) (blue  > 0.0 ? blue  + 0.5 : blue  - 0.5));
-			add_assoc_long(return_value, "a", (long) (alpha  > 0.0 ? alpha  + 0.5 : alpha  - 0.5));
+			add_channel_long(return_value, "r", (long) (red   > 0.0 ? red   + 0.5 : red   - 0.5));
+			add_channel_long(return_value, "g", (long) (green > 0.0 ? green + 0.5 : green - 0.5));
+			add_channel_long(return_value, "b", (long) (blue  > 0.0 ? blue  + 0.5 : blue  - 0.5));
+			add_channel_long(return_value, "a", (long) (alpha  > 0.0 ? alpha  + 0.5 : alpha  - 0.5));
 			break;
 		}
 	}
@@ -696,15 +715,15 @@ PHP_METHOD(ImagickPixel, getColorQuantum)
 
 
 #if MAGICKCORE_HDRI_ENABLE
-	add_assoc_double(return_value, "r", red);
-	add_assoc_double(return_value, "g", green);
-	add_assoc_double(return_value, "b", blue);
-	add_assoc_double(return_value, "a", alpha);
+	add_channel_double(return_value, "r", red);
+	add_channel_double(return_value, "g", green);
+	add_channel_double(return_value, "b", blue);
+	add_channel_double(return_value, "a", alpha);
 #else
-	add_assoc_long(return_value, "r", (long)red);
-	add_assoc_long(return_value, "g", (long)green);
-	add_assoc_long(return_value, "b", (long)blue);
-	add_assoc_long(return_value, "a", (long)alpha);
+	add_channel_long(return_value, "r", (long)red);
+	add_channel_long(return_value, "g", (long)green);
+	add_channel_long(return_value, "b", (long)blue);
+	add_channel_long(return_value, "a", (long)alpha);
 #endif
 }
 /* }}} */
