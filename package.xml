@@ -19,10 +19,10 @@ This extension requires ImageMagick version 6.5.3-10+ and PHP 5.6.0+.
 		<email>bukka@php.net</email>
 		<active>yes</active>
 	</lead>
-	<date>2025-11-26</date>
+	<date>2027-01-01</date>
 	<version>
-		<release>3.8.1</release>
-		<api>3.8.1</api>
+		<release>3.8.2</release>
+		<api>3.8.2</api>
 	</version>
 	<stability>
 		<release>stable</release>
@@ -31,8 +31,13 @@ This extension requires ImageMagick version 6.5.3-10+ and PHP 5.6.0+.
 	<license uri="http://www.php.net/license">PHP License</license>
 <notes>
 - Fixes:
-  * Fixed compiling against PHP 8.5
-  * Fixed getImage(s)Blob return type
+  * Fixed compiling against PHP 8.6
+  * Fixed phpversion("imagick") not returning the version when not installed from the PECL package (e.g. with PIE)
+  * Fixed constants added in 3.8.0 for newer ImageMagick 7.1 versions that were never defined (e.g. Imagick::COMPRESSION_LERC, Imagick::COLORSPACE_OKLAB)
+  * Fixed fuzz of ImagickPixel::isPixelSimilar(), ImagickPixel::isPixelSimilarQuantum() and ImagickPixel::isSimilar() with ImageMagick 7.1.2 and 6.9.13-26
+  * Fixed missing error checks in Imagick::evaluateImages() and ImagickDraw::setStrokeDashArray()
+  * Fixed memory leak in Imagick::polynomialImage()
+  * Fixed tests failing with ImageMagick 7.1.2
 </notes>
 	<contents>
 		<dir name="/">

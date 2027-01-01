@@ -23,8 +23,8 @@
 
 /* Define Extension Properties */
 #define PHP_IMAGICK_EXTNAME    "imagick"
-#define PHP_IMAGICK_VERSION    "3.8.1"
-#define PHP_IMAGICK_EXTNUM     30801
+#define PHP_IMAGICK_VERSION    "3.8.2"
+#define PHP_IMAGICK_EXTNUM     30802
 
 /* Import configure options when building 
    outside of the PHP source tree */
