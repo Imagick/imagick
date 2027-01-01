@@ -150,7 +150,7 @@ class Imagick
 
     public function polaroidImage(ImagickDraw $settings, float $angle): bool  {}
 
-    public function getImageProperty(string $name): string  {}
+    public function getImageProperty(string $name): string|false  {}
 
     public function setImageProperty(string $name, string $value): bool  {}
 
@@ -160,7 +160,7 @@ class Imagick
     // image property and returns the interpreted text.
     // See http://www.imagemagick.org/script/escape.php for escape sequences.
     // -format "%m:%f %wx%h"
-    public function identifyFormat(string $format): string  {}
+    public function identifyFormat(string $format): string|false  {}
 
 
 #if IM_HAVE_IMAGICK_SETIMAGEINTERPOLATEMETHOD
@@ -247,7 +247,7 @@ class Imagick
 #if MagickLibVersion > 0x636
     public function setFont(string $font): bool  {}
 
-    public function getFont(): string  {}
+    public function getFont(): string|false  {}
 
     public function setPointSize(float $point_size): bool  {}
 
@@ -877,7 +877,7 @@ class Imagick
 #if MagickLibVersion < 0x700
 #if !defined(MAGICKCORE_EXCLUDE_DEPRECATED)
     /** @deprecated */
-    public function getImageAttribute(string $key): string  {}
+    public function getImageAttribute(string $key): string|false  {}
 #endif
 #endif
 
@@ -949,7 +949,7 @@ class Imagick
 
 #if IM_HAVE_IMAGICK_SETIMAGEPIXELCOLOR
     // TODO - needs a test.
-    public function setImagePixelColor(int $x, int $y, ImagickPixel|string $color): ImagickPixel  {}
+    public function setImagePixelColor(int $x, int $y, ImagickPixel|string $color): void  {}
 #endif
 
     public function getImageProfile(string $name): string  {}
@@ -1046,7 +1046,7 @@ class Imagick
 #endif
 
     // PREVIEW_*
-    public function previewImages(int $preview): bool  {}
+    public function previewImages(int $preview): Imagick  {}
 
     public function profileImage(string $name, ?string $profile): bool  {}
 
@@ -1145,7 +1145,7 @@ proto bool Imagick::setImageBluePrimary(float x, float y, float z) */
 
     // TODO - MagickStereoImage() composites two images and produces a single
     // image that is the composite of a left and right image of a stereo pair
-    public function stereoImage(Imagick $offset_image): bool  {}
+    public function stereoImage(Imagick $offset_image): Imagick  {}
 
     public function textureImage(Imagick $texture): Imagick  {}
 

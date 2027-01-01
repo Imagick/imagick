@@ -64,9 +64,9 @@ class ImagickDraw
      */
     public function setFontWeight(int $weight): bool {}
 
-    public function getFont(): string {}
+    public function getFont(): false|string {}
 
-    public function getFontFamily(): string {}
+    public function getFontFamily(): false|string {}
 
     public function getFontSize(): float {}
 

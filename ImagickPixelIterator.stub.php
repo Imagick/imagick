@@ -28,7 +28,7 @@ class ImagickPixelIterator {
 
     public function getNextIteratorRow(): ?array {}
 
-    public function getPreviousIteratorRow(): array {}
+    public function getPreviousIteratorRow(): ?array {}
 
     /** @alias ImagickPixelIterator::getIteratorRow */
     public function key(): int {}

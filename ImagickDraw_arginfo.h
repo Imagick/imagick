@@ -342,9 +342,9 @@ ZEND_END_ARG_INFO()
 
 
 #if PHP_VERSION_ID >= 80000
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_ImagickDraw_getFont, 0, 0, IS_STRING, 0)
+    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_ImagickDraw_getFont, 0, 0, MAY_BE_FALSE|MAY_BE_STRING)
 #else
-ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ImagickDraw_getFont, 0, 0, 0)
+    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ImagickDraw_getFont, 0, 0, 0)
 #endif
 
 ZEND_END_ARG_INFO()
@@ -689,14 +689,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_ImagickDraw_getTextDecoration arginfo_class_ImagickDraw_getFontStyle
 
-
-#if PHP_VERSION_ID >= 80000
-    ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_ImagickDraw_getTextEncoding, 0, 0, MAY_BE_FALSE|MAY_BE_STRING)
-#else
-    ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ImagickDraw_getTextEncoding, 0, 0, 0)
-#endif
-
-ZEND_END_ARG_INFO()
+#define arginfo_class_ImagickDraw_getTextEncoding arginfo_class_ImagickDraw_getFont
 
 #define arginfo_class_ImagickDraw_getFontStretch arginfo_class_ImagickDraw_getFontStyle
 
@@ -911,7 +904,7 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ImagickDraw_comment, 0, 0, 1)
 #endif
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_ImagickDraw_getClipPath arginfo_class_ImagickDraw_getTextEncoding
+#define arginfo_class_ImagickDraw_getClipPath arginfo_class_ImagickDraw_getFont
 
 #define arginfo_class_ImagickDraw_getClipRule arginfo_class_ImagickDraw_getFontStyle
 
@@ -961,7 +954,14 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_ImagickDraw_getTextAntialias arginfo_class_ImagickDraw_clear
 
-#define arginfo_class_ImagickDraw_getVectorGraphics arginfo_class_ImagickDraw_getFont
+
+#if PHP_VERSION_ID >= 80000
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_ImagickDraw_getVectorGraphics, 0, 0, IS_STRING, 0)
+#else
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_ImagickDraw_getVectorGraphics, 0, 0, 0)
+#endif
+
+ZEND_END_ARG_INFO()
 
 #define arginfo_class_ImagickDraw_getTextUnderColor arginfo_class_ImagickDraw_getFillColor
 
