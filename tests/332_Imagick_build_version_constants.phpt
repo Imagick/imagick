@@ -20,7 +20,6 @@ $constants = array(
     'FILTER_MAGIC_KERNEL_SHARP_2013' => array(7 => '7.1.1-40'),
     'FILTER_MAGIC_KERNEL_SHARP_2021' => array(7 => '7.1.1-40'),
     'METRIC_PHASE_CORRELATION_ERROR' => array(7 => '7.1.1-44'),
-    'METRIC_PIXEL_DIFFERENCE_COUNT_ERROR' => array(6 => '6.9.13-45', 7 => '7.1.2-20'),
     'METRIC_PRODUCT_CORRELATION_ERROR' => array(7 => '7.1.1-44'),
 );
 
